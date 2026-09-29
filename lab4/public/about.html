@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us - Nova Mobile</title>
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            50: '#f0fdf4',
+                            500: '#10b981',
+                            600: '#059669',
+                            950: '#022c22',
+                        },
+                        dark: {
+                            900: '#0a0a0c',
+                            800: '#121217',
+                            700: '#1a1a23',
+                            600: '#272733',
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <!-- Google Fonts: Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <!-- Alpine.js -->
+    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+    
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        .glass-panel {
+            background: rgba(18, 18, 23, 0.7);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+        .glow-effect {
+            box-shadow: 0 0 50px -10px rgba(16, 185, 129, 0.3);
+        }
+        .text-gradient {
+            background: linear-gradient(135deg, #ffffff 0%, #9ca3af 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .accent-gradient {
+            background: linear-gradient(135deg, #10b981 0%, #3b82f6 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+    </style>
+</head>
+<body class="bg-dark-900 text-gray-100 antialiased selection:bg-brand-500 selection:text-white" x-data="{ mobileMenuOpen: false, activeTimelineYear: '2026' }">
+
+    <header class="fixed top-0 left-0 right-0 z-50 glass-panel border-b border-white/5 transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+            <!-- Brand Logo -->
+            <a href="index.html" class="flex items-center gap-2 group">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-brand-500 to-blue-500 flex items-center justify-center shadow-lg shadow-brand-500/20 group-hover:scale-105 transition-transform">
+                    <i data-lucide="smartphone" class="w-5 h-5 text-white"></i>
+                </div>
+                <span class="text-xl font-extrabold tracking-tight text-white">NOVA<span class="text-brand-500">X1</span></span>
+            </a>
+
+            <!-- Desktop Nav Links -->
+            <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-gray-300">
+                <a href="index.html#features" class="hover:text-brand-500 transition-colors">Features</a>
+                <a href="index.html#showcase" class="hover:text-brand-500 transition-colors">Design</a>
+                <a href="about.html" class="text-brand-400 font-semibold transition-colors">About Us</a>
+                <a href="index.html#specs" class="hover:text-brand-500 transition-colors">Specs</a>
+            </nav>
+
+            <!-- Action Buttons -->
+            <div class="hidden md:flex items-center gap-4">
+                <a href="index.html" class="px-6 py-2.5 rounded-full bg-gradient-to-r from-brand-500 to-blue-500 text-sm font-semibold text-white shadow-lg shadow-brand-500/20 hover:opacity-95 transition-all flex items-center gap-2">
+                    <span>Explore Products</span>
+                    <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                </a>
+            </div>
+
+            <!-- Mobile Menu Toggle -->
+            <button @click="mobileMenuOpen = !mobileMenuOpen" class="md:hidden text-gray-300 hover:text-white p-2">
+                <i x-show="!mobileMenuOpen" data-lucide="menu" class="w-6 h-6"></i>
+                <i x-show="mobileMenuOpen" data-lucide="x" class="w-6 h-6"></i>
+            </button>
+        </div>
+
+        <!-- Mobile Menu Dropdown -->
+        <div x-show="mobileMenuOpen" x-transition class="md:hidden glass-panel border-b border-white/5 px-6 py-6 flex flex-col gap-4">
+            <a href="index.html#features" @click="mobileMenuOpen = false" class="text-lg font-medium text-gray-200 hover:text-brand-500">Features</a>
+            <a href="index.html#showcase" @click="mobileMenuOpen = false" class="text-lg font-medium text-gray-200 hover:text-brand-500">Design</a>
+            <a href="about.html" @click="mobileMenuOpen = false" class="text-lg font-medium text-brand-400">About Us</a>
+            <a href="index.html#specs" @click="mobileMenuOpen = false" class="text-lg font-medium text-gray-200 hover:text-brand-500">Specs</a>
+            <a href="index.html" @click="mobileMenuOpen = false" class="w-full text-center py-3 rounded-xl bg-gradient-to-r from-brand-500 to-blue-500 text-white font-semibold shadow-lg shadow-brand-500/20 mt-2">
+                Explore Products
+            </a>
+        </div>
+    </header>
+
+    <section class="relative pt-32 pb-20 md:pt-44 md:pb-32 overflow-hidden">
+        <!-- Background Glows -->
+        <div class="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-brand-500/15 rounded-full blur-[140px] pointer-events-none"></div>
+        <div class="absolute top-1/3 right-10 w-[400px] h-[400px] bg-blue-500/10 rounded-full blur-[120px] pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
+            <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-dark-700/80 border border-white/10 text-xs font-semibold text-brand-400 mb-6">
+                <span class="w-2 h-2 rounded-full bg-brand-500 animate-ping"></span>
+                The Nova Philosophy
+            </div>
+            <h1 class="text-4xl sm:text-6xl lg:text-7xl font-black tracking-tight text-white leading-[1.1] mb-6 max-w-4xl mx-auto">
+                Empowering Your <span class="accent-gradient">Digital Evolution</span>.
+            </h1>
+            <p class="text-lg sm:text-xl text-gray-400 max-w-2xl mx-auto mb-10 font-normal">
+                We believe technology should seamlessly extend human potential. At Nova, we combine quantum-grade engineering, aerospace craftsmanship, and on-device neural AI to redefine what mobile devices can achieve.
+            </p>
+        </div>
+    </section>
+
+    <section class="py-20 bg-dark-800/50 border-t border-white/5 relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                <div>
+                    <div class="inline-block px-3 py-1 rounded-full bg-brand-500/20 text-brand-400 text-xs font-bold mb-4">OUR FOUNDING STORY</div>
+                    <h2 class="text-3xl sm:text-4xl font-extrabold text-white mb-6">Born from a refusal to compromise.</h2>
+                    <p class="text-gray-400 text-base mb-6 leading-relaxed">
+                        Founded in 2023 by a collective of aerospace engineers, optical physicists, and AI researchers, Nova was built with a singular mission: to strip away the clutter of conventional smartphones and engineer pure, high-performance tools that inspire creativity.
+                    </p>
+                    <p class="text-gray-400 text-base mb-8 leading-relaxed">
+                        Every curve, every microchip, and every line of Nova OS code is crafted with intention. We test our devices under extreme physical environments to ensure durability that lasts decades, not just contract cycles.
+                    </p>
+                    <div class="grid grid-cols-2 gap-6 pt-4 border-t border-white/10">
+                        <div>
+                            <div class="text-3xl font-black text-white mb-1">100%</div>
+                            <div class="text-xs text-gray-400">Recycled Aerospace Titanium</div>
+                        </div>
+                        <div>
+                            <div class="text-3xl font-black text-white mb-1">Zero</div>
+                            <div class="text-xs text-gray-400">Compromise on Privacy</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="relative">
+                    <div class="glass-panel rounded-3xl p-8 border border-white/10 relative overflow-hidden glow-effect">
+                        <div class="absolute inset-0 bg-gradient-to-tr from-brand-500/10 to-blue-500/10 pointer-events-none"></div>
+                        <div class="relative z-10 space-y-6">
+                            <div class="w-14 h-14 rounded-2xl bg-brand-500/20 flex items-center justify-center text-brand-400">
+                                <i data-lucide="compass" class="w-7 h-7"></i>
+                            </div>
+                            <h3 class="text-2xl font-bold text-white">Our Core Vision</h3>
+                            <p class="text-gray-300 text-sm leading-relaxed">
+                                "To build the world's most intuitive, secure, and environmentally sustainable intelligent devices, putting quantum-level power directly into the hands of creators, thinkers, and explorers everywhere."
+                            </p>
+                            <div class="flex items-center gap-4 pt-4 border-t border-white/10">
+                                <div class="w-10 h-10 rounded-full bg-gradient-to-tr from-brand-500 to-blue-500 flex items-center justify-center text-white font-bold text-sm">
+                                    NX
+                                </div>
+                                <div>
+                                    <div class="font-bold text-white text-sm">The Nova Executive Board</div>
+                                    <div class="text-xs text-gray-400">San Francisco & Zurich R&D Centers</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-24 relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <h2 class="text-3xl sm:text-5xl font-black text-white tracking-tight mb-4">
+                    Our Core <span class="accent-gradient">Values</span>
+                </h2>
+                <p class="text-gray-400 text-lg">
+                    The non-negotiable principles that guide every decision we make from engineering to packaging.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <!-- Value 1 -->
+                <div class="glass-panel p-8 rounded-3xl border border-white/10 hover:border-brand-500/50 transition-all group">
+                    <div class="w-12 h-12 rounded-2xl bg-brand-500/20 text-brand-400 flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+                        <i data-lucide="zap" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-3">Relentless Innovation</h3>
+                    <p class="text-gray-400 text-sm leading-relaxed">
+                        We push the absolute boundaries of physics and silicon architecture to unlock capabilities others deem impossible.
+                    </p>
+                </div>
+
+                <!-- Value 2 -->
+                <div class="glass-panel p-8 rounded-3xl border border-white/10 hover:border-brand-500/50 transition-all group">
+                    <div class="w-12 h-12 rounded-2xl bg-blue-500/20 text-blue-400 flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+                        <i data-lucide="pen-tool" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-3">Design Without Compromise</h3>
+                    <p class="text-gray-400 text-sm leading-relaxed">
+                        Form follows function in harmony. Aerospace titanium, scratch-resistant ceramics, and immaculate ergonomic curves.
+                    </p>
+                </div>
+
+                <!-- Value 3 -->
+                <div class="glass-panel p-8 rounded-3xl border border-white/10 hover:border-brand-500/50 transition-all group">
+                    <div class="w-12 h-12 rounded-2xl bg-emerald-500/20 text-emerald-400 flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+                        <i data-lucide="leaf" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-3">Sustainability First</h3>
+                    <p class="text-gray-400 text-sm leading-relaxed">
+                        Zero waste manufacturing, 100% biodegradable packaging, and modular internal layouts for effortless repairability.
+                    </p>
+                </div>
+
+                <!-- Value 4 -->
+                <div class="glass-panel p-8 rounded-3xl border border-white/10 hover:border-brand-500/50 transition-all group">
+                    <div class="w-12 h-12 rounded-2xl bg-purple-500/20 text-purple-400 flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+                        <i data-lucide="shield-check" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-3">User Privacy</h3>
+                    <p class="text-gray-400 text-sm leading-relaxed">
+                        Your data belongs to you. On-device neural processing ensures your personal information never touches external cloud servers.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-24 bg-dark-800/50 border-t border-white/5 relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <h2 class="text-3xl sm:text-5xl font-black text-white tracking-tight mb-4">
+                    Our <span class="accent-gradient">Journey</span>
+                </h2>
+                <p class="text-gray-400 text-lg">
+                    Trace our evolution from a bold concept in a garage to the world's most advanced mobile series.
+                </p>
+            </div>
+
+            <!-- Timeline Year Selector Tabs -->
+            <div class="flex justify-center gap-3 sm:gap-6 mb-12">
+                <button @click="activeTimelineYear = '2023'" :class="activeTimelineYear === '2023' ? 'bg-gradient-to-r from-brand-500 to-blue-500 text-white shadow-lg' : 'glass-panel text-gray-400 hover:text-white'" class="px-5 py-2.5 rounded-xl font-bold text-sm transition-all">
+                    2023
+                </button>
+                <button @click="activeTimelineYear = '2024'" :class="activeTimelineYear === '2024' ? 'bg-gradient-to-r from-brand-500 to-blue-500 text-white shadow-lg' : 'glass-panel text-gray-400 hover:text-white'" class="px-5 py-2.5 rounded-xl font-bold text-sm transition-all">
+                    2024
+                </button>
+                <button @click="activeTimelineYear = '2025'" :class="activeTimelineYear === '2025' ? 'bg-gradient-to-r from-brand-500 to-blue-500 text-white shadow-lg' : 'glass-panel text-gray-400 hover:text-white'" class="px-5 py-2.5 rounded-xl font-bold text-sm transition-all">
+                    2025
+                </button>
+                <button @click="activeTimelineYear = '2026'" :class="activeTimelineYear === '2026' ? 'bg-gradient-to-r from-brand-500 to-blue-500 text-white shadow-lg' : 'glass-panel text-gray-400 hover:text-white'" class="px-5 py-2.5 rounded-xl font-bold text-sm transition-all">
+                    2026
+                </button>
+            </div>
+
+            <!-- Timeline Card Content -->
+            <div class="glass-panel rounded-3xl p-8 sm:p-12 border border-white/10 max-w-4xl mx-auto relative overflow-hidden">
+                <!-- 2023 -->
+                <div x-show="activeTimelineYear === '2023'" x-transition.opacity.duration.300 class="grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
+                    <div class="md:col-span-4">
+                        <div class="text-5xl sm:text-6xl font-black text-brand-400 mb-2">2023</div>
+                        <div class="text-xs uppercase tracking-widest text-gray-400">The Conception Phase</div>
+                    </div>
+                    <div class="md:col-span-8 border-t md:border-t-0 md:border-l border-white/10 pt-6 md:pt-0 md:pl-8">
+                        <h3 class="text-2xl font-bold text-white mb-3">Sparking the Idea</h3>
+                        <p class="text-gray-300 text-sm leading-relaxed mb-4">
+                            Nova Technologies was formally incorporated in Zurich by Dr. Elena Vance and Marcus Thorne. Armed with initial seed funding and a vision for on-device neural hardware, the core team began architectural blueprints for the A19 quantum processor.
+                        </p>
+                        <div class="inline-flex items-center gap-2 text-xs font-semibold text-brand-400 bg-brand-500/10 px-3 py-1.5 rounded-lg">
+                            <i data-lucide="check-circle" class="w-4 h-4"></i> R&D Laboratories Established in Zurich & SF
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 2024 -->
+                <div x-show="activeTimelineYear === '2024'" x-transition.opacity.duration.300 class="grid grid-cols-1 md:grid-cols-12 gap-8 items-center" style="display: none;">
+                    <div class="md:col-span-4">
+                        <div class="text-5xl sm:text-6xl font-black text-brand-400 mb-2">2024</div>
+                        <div class="text-xs uppercase tracking-widest text-gray-400">Engineering & Prototyping</div>
+                    </div>
+                    <div class="md:col-span-8 border-t md:border-t-0 md:border-l border-white/10 pt-6 md:pt-0 md:pl-8">
+                        <h3 class="text-2xl font-bold text-white mb-3">Breaking Physical Limits</h3>
+                        <p class="text-gray-300 text-sm leading-relaxed mb-4">
+                            Successfully prototyped the 200MP starlight optical sensor and the Grade 5 titanium chassis. The team patented the liquid-metal vapor chamber cooling system that allows sustained peak performance without thermal throttling.
+                        </p>
+                        <div class="inline-flex items-center gap-2 text-xs font-semibold text-brand-400 bg-brand-500/10 px-3 py-1.5 rounded-lg">
+                            <i data-lucide="check-circle" class="w-4 h-4"></i> 42 Global Patents Filed for Quantum Optics
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 2025 -->
+                <div x-show="activeTimelineYear === '2025'" x-transition.opacity.duration.300 class="grid grid-cols-1 md:grid-cols-12 gap-8 items-center" style="display: none;">
+                    <div class="md:col-span-4">
+                        <div class="text-5xl sm:text-6xl font-black text-brand-400 mb-2">2025</div>
+                        <div class="text-xs uppercase tracking-widest text-gray-400">Global Testing & OS Polish</div>
+                    </div>
+                    <div class="md:col-span-8 border-t md:border-t-0 md:border-l border-white/10 pt-6 md:pt-0 md:pl-8">
+                        <h3 class="text-2xl font-bold text-white mb-3">Refining Nova OS 15</h3>
+                        <p class="text-gray-300 text-sm leading-relaxed mb-4">
+                            Over 5,000 beta testers across 30 countries put early Nova X1 prototypes through rigorous stress tests. Nova OS 15 was perfected with seamless zero-latency navigation, ironclad privacy protocols, and intuitive generative AI widgets.
+                        </p>
+                        <div class="inline-flex items-center gap-2 text-xs font-semibold text-brand-400 bg-brand-500/10 px-3 py-1.5 rounded-lg">
+                            <i data-lucide="check-circle" class="w-4 h-4"></i> 99.8% Beta Satisfaction Score Recorded
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 2026 -->
+                <div x-show="activeTimelineYear === '2026'" x-transition.opacity.duration.300 class="grid grid-cols-1 md:grid-cols-12 gap-8 items-center" style="display: none;">
+                    <div class="md:col-span-4">
+                        <div class="text-5xl sm:text-6xl font-black text-brand-400 mb-2">2026</div>
+                        <div class="text-xs uppercase tracking-widest text-gray-400">Global Launch</div>
+                    </div>
+                    <div class="md:col-span-8 border-t md:border-t-0 md:border-l border-white/10 pt-6 md:pt-0 md:pl-8">
+                        <h3 class="text-2xl font-bold text-white mb-3">The Nova X1 World Premiere</h3>
+                        <p class="text-gray-300 text-sm leading-relaxed mb-4">
+                            Unveiled the revolutionary Nova X1, Nova X1 Pro, and Nova X1 Ultra to global acclaim. Over 1 million pre-orders recorded within the first 48 hours, marking a monumental shift in consumer expectations for mobile technology.
+                        </p>
+                        <div class="inline-flex items-center gap-2 text-xs font-semibold text-brand-400 bg-brand-500/10 px-3 py-1.5 rounded-lg">
+                            <i data-lucide="check-circle" class="w-4 h-4"></i> 1M+ Global Pre-Orders in 48 Hours
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-24 relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <h2 class="text-3xl sm:text-5xl font-black text-white tracking-tight mb-4">
+                    Meet the <span class="accent-gradient">Visionaries</span>
+                </h2>
+                <p class="text-gray-400 text-lg">
+                    The leadership team guiding Nova Mobile into an infinite digital future.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Leader 1 -->
+                <div class="glass-panel rounded-3xl overflow-hidden border border-white/10 group hover:border-brand-500/50 transition-all">
+                    <div class="aspect-[4/3] relative overflow-hidden bg-dark-700">
+                        <img src="https://placehold.co/600x450/1a1a23/10b981?text=Elena+Vance" alt="Dr. Elena Vance" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                    </div>
+                    <div class="p-8">
+                        <div class="text-xs font-bold text-brand-400 uppercase tracking-wider mb-1">Co-Founder & CEO</div>
+                        <h3 class="text-xl font-bold text-white mb-2">Dr. Elena Vance</h3>
+                        <p class="text-gray-400 text-sm leading-relaxed mb-6">
+                            Former quantum computing lead at CERN. Elena drives Nova's overarching vision for on-device intelligence and silicon architecture.
+                        </p>
+                        <div class="flex items-center gap-3 text-gray-400">
+                            <a href="#" class="hover:text-brand-400 transition-colors"><i data-lucide="linkedin" class="w-5 h-5"></i></a>
+                            <a href="#" class="hover:text-brand-400 transition-colors"><i data-lucide="twitter" class="w-5 h-5"></i></a>
+                            <a href="#" class="hover:text-brand-400 transition-colors"><i data-lucide="globe" class="w-5 h-5"></i></a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Leader 2 -->
+                <div class="glass-panel rounded-3xl overflow-hidden border border-white/10 group hover:border-brand-500/50 transition-all">
+                    <div class="aspect-[4/3] relative overflow-hidden bg-dark-700">
+                        <img src="https://placehold.co/600x450/1a1a23/3b82f6?text=Marcus+Thorne" alt="Marcus Thorne" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                    </div>
+                    <div class="p-8">
+                        <div class="text-xs font-bold text-blue-400 uppercase tracking-wider mb-1">Chief Design Officer</div>
+                        <h3 class="text-xl font-bold text-white mb-2">Marcus Thorne</h3>
+                        <p class="text-gray-400 text-sm leading-relaxed mb-6">
+                            Award-winning industrial designer specializing in aerospace materials and minimalist ergonomics. Creator of the Nova titanium chassis.
+                        </p>
+                        <div class="flex items-center gap-3 text-gray-400">
+                            <a href="#" class="hover:text-blue-400 transition-colors"><i data-lucide="linkedin" class="w-5 h-5"></i></a>
+                            <a href="#" class="hover:text-blue-400 transition-colors"><i data-lucide="twitter" class="w-5 h-5"></i></a>
+                            <a href="#" class="hover:text-blue-400 transition-colors"><i data-lucide="globe" class="w-5 h-5"></i></a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Leader 3 -->
+                <div class="glass-panel rounded-3xl overflow-hidden border border-white/10 group hover:border-brand-500/50 transition-all">
+                    <div class="aspect-[4/3] relative overflow-hidden bg-dark-700">
+                        <img src="https://placehold.co/600x450/1a1a23/8b5cf6?text=Aria+Chen" alt="Aria Chen" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                    </div>
+                    <div class="p-8">
+                        <div class="text-xs font-bold text-purple-400 uppercase tracking-wider mb-1">VP of Software Engineering</div>
+                        <h3 class="text-xl font-bold text-white mb-2">Aria Chen</h3>
+                        <p class="text-gray-400 text-sm leading-relaxed mb-6">
+                            Pioneer in offline neural networks and fluid gesture interfaces. Aria oversees Nova OS and privacy-first AI algorithms.
+                        </p>
+                        <div class="flex items-center gap-3 text-gray-400">
+                            <a href="#" class="hover:text-purple-400 transition-colors"><i data-lucide="linkedin" class="w-5 h-5"></i></a>
+                            <a href="#" class="hover:text-purple-400 transition-colors"><i data-lucide="twitter" class="w-5 h-5"></i></a>
+                            <a href="#" class="hover:text-purple-400 transition-colors"><i data-lucide="globe" class="w-5 h-5"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="bg-dark-900 border-t border-white/10 py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-6">
+            <div class="flex items-center gap-2">
+                <div class="w-8 h-8 rounded-lg bg-gradient-to-tr from-brand-500 to-blue-500 flex items-center justify-center">
+                    <i data-lucide="smartphone" class="w-4 h-4 text-white"></i>
+                </div>
+                <span class="text-lg font-extrabold tracking-tight text-white">NOVA<span class="text-brand-500">X1</span></span>
+            </div>
+            <p class="text-xs text-gray-500 text-center md:text-left">
+                &copy; 2026 Nova Technologies Inc. All rights reserved. Designed for the infinite future.
+            </p>
+            <div class="flex items-center gap-6 text-sm text-gray-400">
+                <a href="index.html" class="hover:text-white transition-colors">Home</a>
+                <a href="about.html" class="hover:text-white transition-colors">About Us</a>
+                <a href="index.html#specs" class="hover:text-white transition-colors">Specs</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            lucide.createIcons();
+        });
+        document.addEventListener('alpine:initialized', () => {
+            lucide.createIcons();
+        });
+    </script>
+</body>
+</html>
