@@ -1,8 +1,82 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Login | Bright Future Tuition Classes</title><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"></head>
-<body><header><nav class="navbar"><a class="logo" href="courses.html"><i class="fa-solid fa-graduation-cap"></i> Bright Future</a><div class="nav-links"><a href="registration.html">Register</a><a href="login.html" class="active">Login</a><a href="courses.html">Courses</a><a href="feedback.html">Feedback</a><a href="pricing.html">Prices</a></div></nav></header>
-<main class="container form-page"><div class="form-card small"><div class="form-icon"><i class="fa-solid fa-right-to-bracket"></i></div><h1>Welcome Back</h1><p>Login to continue your learning journey.</p>
-<form onsubmit="return loginUser()"><label>Email Address<input type="email" placeholder="you@example.com" required></label><label>Password<input type="password" placeholder="Enter password" required></label><div class="remember"><label><input type="checkbox"> Remember me</label><a href="#">Forgot password?</a></div><button class="btn" type="submit">Login <i class="fa-solid fa-arrow-right"></i></button></form><p class="switch">New student? <a href="registration.html">Create an account</a></p></div></main>
-<footer><div><strong><i class="fa-solid fa-graduation-cap"></i> Bright Future Tuition Classes</strong><p>Learn today. Lead tomorrow.</p></div><div class="social"><a href="#"><i class="fa-brands fa-facebook"></i></a><a href="#"><i class="fa-brands fa-instagram"></i></a><a href="#"><i class="fa-brands fa-youtube"></i></a><a href="#"><i class="fa-brands fa-whatsapp"></i></a></div><p>© 2026 Bright Future. All rights reserved.</p></footer>
-<script>function loginUser(){alert('Login successful!');return false;}</script></body></html>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Login | Bright Future Tuition Classes</title>
+    <link rel="stylesheet" href="style.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+    />
+  </head>
+  <body>
+    <header>
+      <nav class="navbar">
+        <a class="logo" href="courses.html"
+          ><i class="fa-solid fa-graduation-cap"></i> Bright Future</a
+        >
+        <div class="nav-links">
+          <a href="registration.html">Register</a
+          ><a href="login.html" class="active">Login</a
+          ><a href="courses.html">Courses</a><a href="index.html">Feedback</a
+          ><a href="pricing.html">Prices</a>
+        </div>
+      </nav>
+    </header>
+    <main class="container form-page">
+      <div class="form-card small">
+        <div class="form-icon">
+          <i class="fa-solid fa-right-to-bracket"></i>
+        </div>
+        <h1>Welcome Back</h1>
+        <p>Login to continue your learning journey.</p>
+        <form onsubmit="return loginUser();">
+          <label
+            >Email Address<input
+              type="email"
+              placeholder="you@example.com"
+              required /></label
+          ><label
+            >Password<input
+              type="password"
+              placeholder="Enter password"
+              required
+          /></label>
+          <div class="remember">
+            <label><input type="checkbox" /> Remember me</label
+            ><a href="#">Forgot password?</a>
+          </div>
+          <button class="btn" type="submit">
+            Login <i class="fa-solid fa-arrow-right"></i>
+          </button>
+        </form>
+        <p class="switch">
+          New student? <a href="registration.html">Create an account</a>
+        </p>
+      </div>
+    </main>
+    <footer>
+      <div>
+        <strong
+          ><i class="fa-solid fa-graduation-cap"></i> Bright Future Tuition
+          Classes</strong
+        >
+        <p>Learn today. Lead tomorrow.</p>
+      </div>
+      <div class="social">
+        <a href="#"><i class="fa-brands fa-facebook"></i></a
+        ><a href="#"><i class="fa-brands fa-instagram"></i></a
+        ><a href="#"><i class="fa-brands fa-youtube"></i></a
+        ><a href="#"><i class="fa-brands fa-whatsapp"></i></a>
+      </div>
+      <p>© 2026 Bright Future. All rights reserved.</p>
+    </footer>
+    <script>
+      function loginUser() {
+        alert("Login successful!");
+        return false;
+      }
+    </script>
+  </body>
+</html>

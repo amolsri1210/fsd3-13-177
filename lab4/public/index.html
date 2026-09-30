@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Feedback | Bright Future Tuition Classes</title>
+    <link rel="stylesheet" href="style.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+    />
+  </head>
+  <body>
+    <header>
+      <nav class="navbar">
+        <a class="logo" href="courses.html"
+          ><i class="fa-solid fa-graduation-cap"></i> Bright Future</a
+        >
+        <div class="nav-links">
+          <a href="registration.html">Register</a><a href="login.html">Login</a
+          ><a href="courses.html">Courses</a
+          ><a href="index.html" class="active">Feedback</a
+          ><a href="pricing.html">Prices</a>
+        </div>
+      </nav>
+    </header>
+    <main class="container form-page">
+      <div class="form-card">
+        <div class="form-icon"><i class="fa-solid fa-comments"></i></div>
+        <h1>Share Your Feedback</h1>
+        <p>Your feedback helps us improve the learning experience.</p>
+        <form onsubmit="return sendFeedback();">
+          <div class="grid-2">
+            <label
+              >Your Name<input
+                type="text"
+                placeholder="Enter name"
+                required /></label
+            ><label
+              >Email<input type="email" placeholder="you@example.com" required
+            /></label>
+          </div>
+          <label
+            >Course<select required>
+              <option value="">Select a course</option>
+              <option>Science & Maths</option>
+              <option>Class 11–12 Science</option>
+              <option>Foundation Program</option>
+            </select></label
+          >
+          <label
+            >Rating<select required>
+              <option value="">Choose rating</option>
+              <option>★★★★★ Excellent</option>
+              <option>★★★★☆ Very Good</option>
+              <option>★★★☆☆ Good</option>
+              <option>★★☆☆☆ Needs Improvement</option>
+              <option>★☆☆☆☆ Poor</option>
+            </select></label
+          >
+          <label
+            >Your Feedback<textarea
+              rows="5"
+              placeholder="Tell us about your experience..."
+              required
+            ></textarea></label
+          ><button class="btn" type="submit">
+            Submit Feedback <i class="fa-solid fa-paper-plane"></i>
+          </button>
+        </form>
+      </div>
+    </main>
+    <footer>
+      <div>
+        <strong
+          ><i class="fa-solid fa-graduation-cap"></i> Bright Future Tuition
+          Classes</strong
+        >
+        <p>Learn today. Lead tomorrow.</p>
+      </div>
+      <div class="social">
+        <a href="#"><i class="fa-brands fa-facebook"></i></a
+        ><a href="#"><i class="fa-brands fa-instagram"></i></a
+        ><a href="#"><i class="fa-brands fa-youtube"></i></a
+        ><a href="#"><i class="fa-brands fa-whatsapp"></i></a>
+      </div>
+      <p>© 2026 Bright Future. All rights reserved.</p>
+    </footer>
+    <script>
+      function sendFeedback() {
+        alert("Thank you! Your feedback has been submitted.");
+        return false;
+      }
+    </script>
+  </body>
+</html>
